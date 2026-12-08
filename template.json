@@ -95,7 +95,11 @@
       "/devDependencies/shadcn",
       "/devDependencies/taze",
       "/devDependencies/typescript",
-      "/devDependencies/vite"
+      "/devDependencies/vite",
+      "/overrides/sharp",
+      "/overrides/undici",
+      "/overrides/ws",
+      "/overrides/zod"
     ]
   },
   "registry": {
