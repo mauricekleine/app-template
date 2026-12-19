@@ -24,7 +24,7 @@ Orbit kept its repository, runtime and deploy path (mauricekleine/orbit#28). Cop
 - **Opt-outs.** Record every owned path and package key the app doesn't carry in the stamp's `opt_out`, and name the app's own gate in `checks` (README, "Sync contract"). Opt out of directories with a trailing `/` (`src/`, `tools/`, `test/`): the template adds files there, and a new owned file would otherwise land in the app.
 - **`.gitignore`.** Keep the template's lines first and the app's own below a `# <name>` line, so template edits merge three-way.
 - **Formatter and linter.** If the app's formatter or linter would rewrite an owned file (orbit's rewrote `taze.config.ts`), add it to the app's ignores. A reformatted owned file diverges on every sync.
-- **Hooks.** `.husky/pre-commit` runs `bun-canary lint --staged`, which appends `--staged` to the app's own `lint` script. Opt out of `.husky/` and `husky` unless that script accepts it.
+- **Hooks.** `.husky/pre-commit` runs `bun lint --staged`, which appends `--staged` to the app's own `lint` script. Opt out of `.husky/` and `husky` unless that script accepts it.
 - **Deploy stamp.** An app that isn't on TanStack Start serves `/api/deploy.json` itself, with `framework`, `sha`, `target`, `template_version` and `superthread_version`, so `mk apps ls` reads it.
 - **Prove the opt-outs.** At adoption, base and head are the same commit, so `--check` reports `current` whatever the stamp says. Commit a change to a clone of the template that touches carried files, opted-out files and a script, and run `MK_APPS_TEMPLATE_ROOT=<clone> mk apps sync --check <path>`. Expect `behind` with only the carried files listed.
 

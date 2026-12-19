@@ -54,8 +54,8 @@
     "zod": "4.6.6"
   },
   "engines": {
-    "bun": "1.4.5",
+    "bun": "1.5.0",
     "node": "26.15.1"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.5.0"
 }
