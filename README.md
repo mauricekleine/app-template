@@ -4,7 +4,7 @@ A running TanStack Start app for Maurice's fleet. Bun, React, Tailwind and super
 
 ## Run it
 
-Use Bun 1.4.5. Tooling that needs Node uses 26.15.1 (`.node-version`).
+Use Bun 1.5.0. Tooling that needs Node uses 26.15.1 (`.node-version`).
 
 ```sh
 bun install --frozen-lockfile
@@ -132,6 +132,6 @@ On Soliton, wrap blocking commands in `~/.local/bin/hyperspeed-run --`. The HTTP
 
 `.github/workflows/ci.yml` runs only on GitHub-hosted Ubuntu. Its required check name is **`template-ci`**. Apps can opt into an additional browser suite by defining the app-owned `test:browser` script (for example, `"test:browser": "bun run test:library"`); CI runs it after Chromium is installed and the shared accessibility check passes. The template does not own that package key. `.github/workflows/registry-canary.yml` runs daily at **05:17 UTC** and on manual dispatch, reinstalling live `@mk` items before building and testing both targets and running the same browser check. Its check name is **`registry-canary`**. A failed scheduled job is a visible failed Actions run; GitHub's workflow notification settings deliver it to subscribers.
 
-The pre-commit hook formats staged files with pinned Bun and lints them with bun-canary when available. Registry files have separate formatter and linter ignores so their provenance stays intact. `taze.config.ts` reads Bun's three-day minimum release age from `bunfig.toml`.
+The pre-commit hook formats and lints staged files with the pinned Bun. Registry files have separate formatter and linter ignores so their provenance stays intact. `taze.config.ts` reads Bun's three-day minimum release age from `bunfig.toml`.
 
 `mk apps create`/`sync`, a secret-bearing `.env.tpl`/`op run` variant, packaging CI/deploy/serve as registry items, and Soliton release/rollback tooling are outside v1.
